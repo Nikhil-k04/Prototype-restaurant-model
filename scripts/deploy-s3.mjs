@@ -10,7 +10,7 @@ const DIST_FRONTEND_DIR = path.join(ROOT_DIR, "dist", "frontend");
 
 const cliArgs = process.argv.slice(2);
 const bucketArg = cliArgs.find((a) => a.startsWith("--bucket="));
-const bucket = (bucketArg ? bucketArg.slice("--bucket=".length) : process.env.S3_BUCKET || "ember-and-oak-web-nikhil").trim();
+const bucket = (bucketArg ? bucketArg.slice("--bucket=".length) : process.env.S3_BUCKET || "ember-and-oak").trim();
 const apiArg = cliArgs.find((a) => a.startsWith("--api="));
 
 const buildArgs = [path.join(ROOT_DIR, "scripts", "build.mjs"), "--frontend-only"];
@@ -46,7 +46,7 @@ const syncRes = spawnSync(awsBin, ["s3", "sync", DIST_FRONTEND_DIR, `s3://${buck
 });
 
 if (syncRes.status !== 0) {
-  console.error("\n[deploy] If credentials are missing, run `aws configure` once with your IAM Access Key & Region.");
+  console.error("\n[deploy] Upload failed. Check that the bucket exists, your region matches, and credentials are set via `aws configure` (or pass `-- --bucket=YOUR-BUCKET-NAME`).");
   process.exit(syncRes.status || 1);
 }
 
