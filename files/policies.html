@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Policies, Privacy &amp; Accessibility | Ember &amp; Oak</title>
+  <meta name="description"
+    content="Privacy Policy, Terms of Use, 24-hour Reservation Cancellation Policy, and Accessibility information for Ember & Oak Restaurant." />
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='17' fill='%232A1408'/><path d='M10 27V16a8 8 0 0 1 16 0v11M7 27h22M18 24V13m0 11c-2.8-1.5-4.2-4-3.5-6.8 1.5.6 2.6 1.5 3.5 2.8m0 4c2.8-1.5 4.2-4 3.5-6.8-1.5.6-2.6 1.5-3.5 2.8' fill='none' stroke='%23F5EDE4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet" />
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("eo-theme") || "light");</script>
+  <link rel="stylesheet" href="custom.css" />
+</head>
+
+<body>
+  <!-- Navbar (hamburger on left on mobile) -->
+  <nav class="navbar navbar-expand-lg fixed-top scrolled" id="mainNav" data-always-scrolled="true">
+    <div class="container">
+      <button class="navbar-toggler me-2 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+        aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <a class="navbar-brand" href="index.html#hero">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M9 28V16.5a9 9 0 0 1 18 0V28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <line x1="6" y1="28" x2="30" y2="28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <path d="M18 24.5V12.5m0 12c-3-1.4-4.6-4-3.8-6.8 1.6.6 2.8 1.5 3.8 2.8m0 4c3-1.4 4.6-4 3.8-6.8-1.6.6-2.8 1.5-3.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-name">Ember <em>&amp;</em> Oak</span>
+          <span class="brand-sub">Est. 2012 · Kitchen</span>
+        </span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-last">
+        <a href="account.html" class="btn btn-sm btn-account-nav" id="navAccountBtn" aria-label="Account" title="Account &amp; My Reservations">
+          <i class="bi bi-person-fill" aria-hidden="true"></i>
+        </a>
+        <button class="btn btn-sm theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="bi bi-moon-fill" id="themeIcon"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Whole Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="concierge.html">Can't Decide?</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Reserve</a></li>
+        </ul>
+        <a href="index.html#contact" class="btn btn-reserve d-inline-flex mt-2 mt-lg-0">Reserve a Table</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Subpage Hero -->
+  <header class="subpage-hero">
+    <div class="container text-center position-relative">
+      <div class="section-label">Guest Information</div>
+      <h1 class="section-title mb-3">House <em>Policies</em> &amp; Legal</h1>
+      <p class="section-subtitle mx-auto mb-4">
+        How we protect your reservation details, handle 24-hour table changes, set website terms, and keep Ember &amp; Oak accessible to every guest.
+      </p>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a href="#privacy" class="filter-pill text-decoration-none">Privacy Policy</a>
+        <a href="#terms" class="filter-pill text-decoration-none">Terms of Use</a>
+        <a href="#cancellation" class="filter-pill text-decoration-none">Cancellation Policy</a>
+        <a href="#accessibility" class="filter-pill text-decoration-none">Accessibility</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section-padding concierge-main">
+    <div class="container">
+      <div class="account-shell mx-auto d-flex flex-column gap-4">
+
+        <!-- Privacy Policy -->
+        <section id="privacy" class="booking-form">
+          <div class="section-label mb-1">Last Updated · December 2026</div>
+          <h2 class="h3 mb-3">Privacy Policy</h2>
+          <p>
+            Ember &amp; Oak collects only the information needed to hold your table and honor dietary notes—your name, email address, phone number, party size, requested date/time, and any special requests you share.
+          </p>
+          <ul class="mb-3" style="color: var(--text-secondary);">
+            <li class="mb-2"><strong>Optional Private Accounts:</strong> Creating an account is optional. When you sign up, we store your contact details alongside a salted, hashed password (<code>PBKDF2WithHmacSHA256</code>) so only you can sign in to view or cancel reservations booked under your account.</li>
+            <li class="mb-2"><strong>No Public Guest Lists:</strong> Your bookings are private to your account and kitchen host desk—other guests cannot browse or query your reservations on our site.</li>
+            <li class="mb-2"><strong>Browser Storage:</strong> Your browser stores small local preferences (<code>eo-theme</code> dark/light mode, tagged menu notes, and your signed-in session token if logged in) so pages load seamlessly across visits.</li>
+            <li><strong>Requests &amp; Removal:</strong> We never sell or rent guest data to third parties. Email <a href="mailto:hello@emberandoak.com">hello@emberandoak.com</a> or call <a href="tel:+12125550182">(212) 555-0182</a> at any time to update or remove your records.</li>
+          </ul>
+        </section>
+
+        <!-- Terms of Use -->
+        <section id="terms" class="booking-form">
+          <div class="section-label mb-1">Website &amp; Dining Terms</div>
+          <h2 class="h3 mb-3">Terms of Use</h2>
+          <p>
+            By browsing this website or requesting a reservation at Ember &amp; Oak (42 Coalfire Lane, New York, NY 10014), you agree to the house guidelines below:
+          </p>
+          <ul class="mb-0" style="color: var(--text-secondary);">
+            <li class="mb-2"><strong>Seasonal Menus &amp; Pricing:</strong> Because we source daily from Hudson Valley pastures and farms, dishes, preparations, and pricing shown online may shift with harvest availability.</li>
+            <li class="mb-2"><strong>Allergy Notice:</strong> Please note allergies when reserving and remind your server at the table. Our kitchen prepares food around an open white-oak hearth using dairy, wheat, shellfish, nuts, and tree smoke, so zero cross-contact cannot be guaranteed.</li>
+            <li class="mb-2"><strong>Accurate Contact Details:</strong> Confirmations rely on a valid email and phone number so our host team can reach you about table availability or weather updates.</li>
+            <li><strong>Site Content:</strong> All house photography, recipes, and Ember &amp; Oak brand marks belong to Ember &amp; Oak Restaurant LLC and may not be republished commercially without permission.</li>
+          </ul>
+        </section>
+
+        <!-- Cancellation Policy -->
+        <section id="cancellation" class="booking-form">
+          <div class="section-label mb-1">Table Reservations</div>
+          <h2 class="h3 mb-3">24-Hour Cancellation &amp; Seating Policy</h2>
+          <p>
+            Our dining room seats around an open hearth with limited covers each service. We appreciate advance notice whenever plans shift so neighboring guests can book open tables:
+          </p>
+          <ul class="mb-0" style="color: var(--text-secondary);">
+            <li class="mb-2"><strong>24-Hour Notice:</strong> Please cancel or reschedule at least 24 hours ahead of your seating. Signed-in guests can cancel directly inside <a href="account.html">My Account</a>; guest bookings can be updated by calling <a href="tel:+12125550182">(212) 555-0182</a>.</li>
+            <li class="mb-2"><strong>15-Minute Grace Period:</strong> We hold reserved tables for 15 minutes past your booking time. Running late? Give us a quick call and we will hold your seats whenever possible.</li>
+            <li><strong>Parties of 7 or More:</strong> Groups of seven or more are coordinated directly by phone so Chef Aria's team can set continuous hearth-side seating and optional family-style courses.</li>
+          </ul>
+        </section>
+
+        <!-- Accessibility -->
+        <section id="accessibility" class="booking-form">
+          <div class="section-label mb-1">Dining Room &amp; Digital Access</div>
+          <h2 class="h3 mb-3">Accessibility Statement</h2>
+          <p>
+            Ember &amp; Oak is committed to welcoming every guest comfortably, both at 42 Coalfire Lane and online:
+          </p>
+          <ul class="mb-3" style="color: var(--text-secondary);">
+            <li class="mb-2"><strong>Physical Dining Room:</strong> Ground-level step-free street entry on Coalfire Lane, wide dining aisles, accessible main-floor restrooms, and trained service-animal accommodation. Please mention low-top table or wheelchair clearance preferences in your booking notes.</li>
+            <li class="mb-2"><strong>Website Access:</strong> Built with semantic landmarks, keyboard-navigable controls, focus indicators, descriptive image alt text, ARIA live feedback for table availability and errors, and switchable light/dark contrast modes.</li>
+            <li><strong>Assistance:</strong> If you encounter any barrier online or need menu details read or tailored prior to dining, call <a href="tel:+12125550182">(212) 555-0182</a> or email <a href="mailto:hello@emberandoak.com">hello@emberandoak.com</a>.</li>
+          </ul>
+          <a href="index.html#contact" class="btn btn-primary-fire">Back to Reservations</a>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="eoToast" class="eo-toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="row g-4 footer-main">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M9 28V16.5a9 9 0 0 1 18 0V28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              <line x1="6" y1="28" x2="30" y2="28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              <path d="M18 24.5V12.5m0 12c-3-1.4-4.6-4-3.8-6.8 1.6.6 2.8 1.5 3.8 2.8m0 4c3-1.4 4.6-4 3.8-6.8-1.6.6-2.8 1.5-3.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="brand-wordmark">
+              <span class="brand-name">Ember <em>&amp;</em> Oak</span>
+              <span class="brand-sub">Est. 2012 · Kitchen</span>
+            </span>
+          </div>
+          <p class="footer-tagline">Wood-Fired Kitchen &amp; Bar. Cooking with fire since 2012.</p>
+          <div class="social-links" role="navigation" aria-label="Social media links">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Follow us on Instagram">
+              <i class="bi bi-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Follow us on Facebook">
+              <i class="bi bi-facebook" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <h4 class="footer-heading">Opening Hours</h4>
+          <dl class="hours-list">
+            <div class="hours-row"><dt>Breakfast (Tue–Sun)</dt><dd>8:00 AM – 11:30 AM</dd></div>
+            <div class="hours-row"><dt>Lunch (Tue–Sun)</dt><dd>12:00 PM – 3:30 PM</dd></div>
+            <div class="hours-row"><dt>Dinner (Tue–Sun)</dt><dd>5:00 PM – 11:00 PM</dd></div>
+            <div class="hours-row closed"><dt>Monday</dt><dd>Closed</dd></div>
+          </dl>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <h4 class="footer-heading">Quick Links</h4>
+          <nav aria-label="Footer navigation">
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">Our Story</a></li>
+              <li><a href="menu.html">Whole Menu</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="index.html#contact">Reservations</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="footerYear"></span> Ember &amp; Oak Restaurant. All rights reserved.</p>
+        <p class="footer-legal">
+          <a href="#privacy">Privacy Policy</a> · <a href="#terms">Terms of Use</a> · <a href="#accessibility">Accessibility</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main.js"></script>
+</body>
+
+</html>

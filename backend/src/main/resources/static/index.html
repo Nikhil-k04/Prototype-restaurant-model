@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Table Booking — Java + Spring Boot API Demo</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+    body { margin: 0; background: #f3f6f4; color: #1f2937; padding: 24px 16px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    header { background: #0f4c3a; color: #fff; padding: 18px 22px; border-radius: 10px; margin-bottom: 18px; }
+    header h1 { margin: 0 0 4px 0; font-size: 1.45rem; }
+    header p { margin: 0; font-size: 0.92rem; opacity: 0.9; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .card h2 { margin: 0 0 12px 0; font-size: 1.1rem; color: #0f4c3a; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; }
+    input, select, button { width: 100%; padding: 9px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.92rem; }
+    button { background: #0f4c3a; color: #fff; border: none; font-weight: 600; cursor: pointer; margin-top: 12px; }
+    button:hover { background: #0b3a2c; }
+    button.secondary { background: #2563eb; }
+    button.danger { background: #dc2626; padding: 5px 10px; width: auto; margin-top: 0; font-size: 0.8rem; }
+    .alert { margin-top: 12px; padding: 10px 12px; border-radius: 6px; font-size: 0.88rem; display: none; }
+    .alert.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .alert.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .booking-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .booking-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px; border: 1px solid #e5e7eb; border-radius: 8px; background: #f9fafb; font-size: 0.88rem; }
+    .muted { color: #6b7280; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Restaurant Booking System — Live Java API Demo</h1>
+      <p>Backend: Java 25 + Spring Boot REST API + JPA/SQL | Double-booking protection via DB Unique Constraint (HTTP 409)</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Check Availability &amp; Book a Table</h2>
+        <label for="date">Booking Date</label>
+        <input type="date" id="date" />
+
+        <label for="timeSlot">Time Slot</label>
+        <select id="timeSlot">
+          <option value="18:00">18:00</option>
+          <option value="19:00">19:00</option>
+          <option value="20:00" selected>20:00</option>
+          <option value="21:00">21:00</option>
+        </select>
+
+        <label for="partySize">Party Size</label>
+        <input type="number" id="partySize" min="1" max="20" value="2" />
+
+        <button type="button" class="secondary" onclick="loadAvailableTables()">Check Available Tables</button>
+
+        <label for="tableId">Select Table</label>
+        <select id="tableId"></select>
+
+        <label for="customerName">Customer Name</label>
+        <input type="text" id="customerName" placeholder="Nikhil Kumar" />
+
+        <label for="customerEmail">Email</label>
+        <input type="email" id="customerEmail" placeholder="nikhil@example.com" />
+
+        <label for="customerPhone">Phone</label>
+        <input type="text" id="customerPhone" placeholder="9109451421" />
+
+        <button type="button" onclick="createBooking()">Confirm Booking (POST /api/bookings)</button>
+        <div id="statusBox" class="alert"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Current Bookings (Saved in Database)</h2>
+        <button type="button" class="secondary" onclick="loadBookings()">Refresh Bookings</button>
+        <div id="bookingsContainer" class="booking-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("date").value = today;
+
+    function showStatus(msg, isError) {
+      const box = document.getElementById("statusBox");
+      box.textContent = msg;
+      box.className = "alert " + (isError ? "err" : "ok");
+    }
+
+    async function loadAvailableTables() {
+      const date = document.getElementById("date").value;
+      const timeSlot = document.getElementById("timeSlot").value;
+      const partySize = document.getElementById("partySize").value;
+      const select = document.getElementById("tableId");
+      select.replaceChildren();
+
+      try {
+        const res = await fetch(`/api/tables/available?date=${encodeURIComponent(date)}&timeSlot=${encodeURIComponent(timeSlot)}&partySize=${encodeURIComponent(partySize)}`);
+        const data = await res.json();
+        if (!res.ok) {
+          showStatus(data.message || "Failed to load tables", true);
+          return;
+        }
+        if (data.length === 0) {
+          const opt = document.createElement("option");
+          opt.value = "";
+          opt.textContent = "No tables available for this slot";
+          select.appendChild(opt);
+          return;
+        }
+        data.forEach(t => {
+          const opt = document.createElement("option");
+          opt.value = t.id;
+          opt.textContent = `Table #${t.tableNumber} (${t.capacity} seats — ${t.location})`;
+          select.appendChild(opt);
+        });
+      } catch (err) {
+        showStatus("Network error while checking tables.", true);
+      }
+    }
+
+    async function createBooking() {
+      const payload = {
+        tableId: Number(document.getElementById("tableId").value),
+        customerName: document.getElementById("customerName").value,
+        customerEmail: document.getElementById("customerEmail").value,
+        customerPhone: document.getElementById("customerPhone").value,
+        partySize: Number(document.getElementById("partySize").value),
+        bookingDate: document.getElementById("date").value,
+        timeSlot: document.getElementById("timeSlot").value
+      };
+
+      try {
+        const res = await fetch("/api/bookings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          const details = data.fieldErrors ? " — " + Object.values(data.fieldErrors).join(", ") : "";
+          showStatus(`HTTP ${res.status}: ${data.message}${details}`, true);
+          return;
+        }
+        showStatus(`Booked Table #${data.tableNumber} for ${data.customerName} (Booking ID: ${data.id})`, false);
+        await loadBookings();
+        await loadAvailableTables();
+      } catch (err) {
+        showStatus("Network error while submitting booking.", true);
+      }
+    }
+
+    async function cancelBooking(id) {
+      try {
+        const res = await fetch(`/api/bookings/${id}`, { method: "DELETE" });
+        if (res.ok) {
+          showStatus(`Cancelled booking #${id}.`, false);
+          await loadBookings();
+          await loadAvailableTables();
+        }
+      } catch (err) {
+        showStatus("Failed to cancel booking.", true);
+      }
+    }
+
+    async function loadBookings() {
+      const container = document.getElementById("bookingsContainer");
+      container.replaceChildren();
+      try {
+        const res = await fetch("/api/bookings");
+        const list = await res.json();
+        if (list.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "muted";
+          empty.textContent = "No bookings yet. Create one on the left!";
+          container.appendChild(empty);
+          return;
+        }
+        list.forEach(b => {
+          const row = document.createElement("div");
+          row.className = "booking-item";
+
+          const info = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = `Table #${b.tableNumber} — ${b.customerName} (${b.partySize} guests)`;
+          const meta = document.createElement("div");
+          meta.className = "muted";
+          meta.textContent = `${b.bookingDate} at ${b.timeSlot} | ${b.customerEmail}`;
+          info.appendChild(title);
+          info.appendChild(meta);
+
+          const btn = document.createElement("button");
+          btn.className = "danger";
+          btn.textContent = "Cancel";
+          btn.onclick = () => cancelBooking(b.id);
+
+          row.appendChild(info);
+          row.appendChild(btn);
+          container.appendChild(row);
+        });
+      } catch (err) {
+        showStatus("Could not load bookings.", true);
+      }
+    }
+
+    loadAvailableTables();
+    loadBookings();
+  </script>
+</body>
+</html>

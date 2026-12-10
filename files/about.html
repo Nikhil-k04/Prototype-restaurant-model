@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Story &amp; Kitchen | Ember &amp; Oak</title>
+  <meta name="description"
+    content="Learn how Ember & Oak began in 2012 on Coalfire Lane, our white-oak wood-fired hearth, and the local Hudson Valley farms behind every menu." />
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='17' fill='%232A1408'/><path d='M10 27V16a8 8 0 0 1 16 0v11M7 27h22M18 24V13m0 11c-2.8-1.5-4.2-4-3.5-6.8 1.5.6 2.6 1.5 3.5 2.8m0 4c2.8-1.5 4.2-4 3.5-6.8-1.5.6-2.6 1.5-3.5 2.8' fill='none' stroke='%23F5EDE4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet" />
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("eo-theme") || "light");</script>
+  <link rel="stylesheet" href="custom.css" />
+</head>
+
+<body>
+  <!-- Navbar (hamburger on left on mobile) -->
+  <nav class="navbar navbar-expand-lg fixed-top scrolled" id="mainNav" data-always-scrolled="true">
+    <div class="container">
+      <button class="navbar-toggler me-2 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+        aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <a class="navbar-brand" href="index.html#hero">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M9 28V16.5a9 9 0 0 1 18 0V28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <line x1="6" y1="28" x2="30" y2="28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <path d="M18 24.5V12.5m0 12c-3-1.4-4.6-4-3.8-6.8 1.6.6 2.8 1.5 3.8 2.8m0 4c3-1.4 4.6-4 3.8-6.8-1.6.6-2.8 1.5-3.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-name">Ember <em>&amp;</em> Oak</span>
+          <span class="brand-sub">Est. 2012 · Kitchen</span>
+        </span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-last">
+        <a href="account.html" class="btn btn-sm btn-account-nav" id="navAccountBtn" aria-label="Account" title="Account &amp; My Reservations">
+          <i class="bi bi-person-fill" aria-hidden="true"></i>
+        </a>
+        <button class="btn btn-sm theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="bi bi-moon-fill" id="themeIcon"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Whole Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="concierge.html">Can't Decide?</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Reserve</a></li>
+        </ul>
+        <a href="index.html#contact" class="btn btn-reserve d-inline-flex mt-2 mt-lg-0">Reserve a Table</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Subpage Hero -->
+  <header class="subpage-hero">
+    <div class="container text-center position-relative">
+      <div class="section-label">Our Kitchen · Est. 2012</div>
+      <h1 class="section-title mb-3">Real Wood Heat, <em>Honest Hospitality.</em></h1>
+      <p class="section-subtitle mx-auto mb-0">
+        Twelve years on Coalfire Lane—rebuilding a grandfather's cast-iron brick hearth around local pastures, morning sourdough, and unhurried service.
+      </p>
+    </div>
+  </header>
+
+  <!-- Full About Story -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="about-image-wrap">
+            <div class="about-img-main" role="img" aria-label="Wood-fired oven at Ember and Oak restaurant"></div>
+            <div class="about-img-accent" role="img" aria-label="Chef preparing food"></div>
+            <div class="about-years-badge">
+              <span class="years-number">12</span>
+              <span class="years-text">Years on<br>Coalfire Ln</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="section-label">Our Origin</div>
+          <h2 class="section-title">One Hearth From <em>Dawn Until Eleven</em></h2>
+          <p class="lead-text">Ember &amp; Oak started in 2012 when Marco Renaldi rebuilt his grandfather's cast-iron brick
+            hearth inside a quiet Meatpacking storefront.
+          </p>
+          <p>We keep a morning-to-night rhythm: Elena pulls sourdough loaves out at 7:30 AM for shakshuka and tartines,
+            lunch slows down around smoked melts and flatbreads, and by five o'clock seasoned white-oak logs carry us late into the evening.</p>
+          <p>Head Chef Aria Chen works directly with pasture farmers across the Hudson Valley so the menu shifts whenever the harvest does—simple cooking, seasoned right, served warm at your table.</p>
+          <div class="about-stats row g-3 mt-2">
+            <div class="col-4">
+              <div class="stat-card">
+                <span class="stat-num">50+</span>
+                <span class="stat-label">Local Farms</span>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="stat-card">
+                <span class="stat-num">8 AM</span>
+                <span class="stat-label">Morning Bake</span>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="stat-card">
+                <span class="stat-num">100%</span>
+                <span class="stat-label">White Oak</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Service Rhythm -->
+      <div class="row g-4 mt-5">
+        <div class="col-md-4">
+          <div class="home-summary-card">
+            <div class="section-label mb-2">8:00 AM – 11:30 AM</div>
+            <h3 class="h5 mb-2">Morning Hearth</h3>
+            <p class="mb-0 text-muted">Baked shakshuka skillets, wood-fired brioche French toast, charred avocado tartines, and house-pulled sourdough espresso service.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="home-summary-card">
+            <div class="section-label mb-2">12:00 PM – 3:30 PM</div>
+            <h3 class="h5 mb-2">Midday Diners &amp; Bistro</h3>
+            <p class="mb-0 text-muted">Twelve-hour brisket melts, blistered mushroom flatbreads, maple-glazed cedar salmon, and sunlit patio tables.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="home-summary-card">
+            <div class="section-label mb-2">5:00 PM – 11:00 PM</div>
+            <h3 class="h5 mb-2">Evening White-Oak Fire</h3>
+            <p class="mb-0 text-muted">Dry-aged Wagyu ribeye, roasted marrow, smoked duck breast, burnt Basque cheesecake, and charred citrus cocktails.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-5 d-flex flex-wrap justify-content-center gap-3">
+        <a href="gallery.html" class="btn btn-outline-fire">Explore the Photo Gallery</a>
+        <a href="menu.html" class="btn btn-outline-fire">Browse Whole Menu</a>
+        <a href="index.html#contact" class="btn btn-primary-fire">Reserve Your Table</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="eoToast" class="eo-toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="row g-4 footer-main">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M9 28V16.5a9 9 0 0 1 18 0V28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              <line x1="6" y1="28" x2="30" y2="28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              <path d="M18 24.5V12.5m0 12c-3-1.4-4.6-4-3.8-6.8 1.6.6 2.8 1.5 3.8 2.8m0 4c3-1.4 4.6-4 3.8-6.8-1.6.6-2.8 1.5-3.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="brand-wordmark">
+              <span class="brand-name">Ember <em>&amp;</em> Oak</span>
+              <span class="brand-sub">Est. 2012 · Kitchen</span>
+            </span>
+          </div>
+          <p class="footer-tagline">Wood-Fired Kitchen &amp; Bar. Cooking with fire since 2012.</p>
+          <div class="social-links" role="navigation" aria-label="Social media links">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Follow us on Instagram">
+              <i class="bi bi-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Follow us on Facebook">
+              <i class="bi bi-facebook" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <h4 class="footer-heading">Opening Hours</h4>
+          <dl class="hours-list">
+            <div class="hours-row"><dt>Breakfast (Tue–Sun)</dt><dd>8:00 AM – 11:30 AM</dd></div>
+            <div class="hours-row"><dt>Lunch (Tue–Sun)</dt><dd>12:00 PM – 3:30 PM</dd></div>
+            <div class="hours-row"><dt>Dinner (Tue–Sun)</dt><dd>5:00 PM – 11:00 PM</dd></div>
+            <div class="hours-row closed"><dt>Monday</dt><dd>Closed</dd></div>
+          </dl>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <h4 class="footer-heading">Quick Links</h4>
+          <nav aria-label="Footer navigation">
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="menu.html">Whole Menu</a></li>
+              <li><a href="concierge.html">Can't Decide? Concierge</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="index.html#contact">Reservations</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="footerYear"></span> Ember &amp; Oak Restaurant. All rights reserved.</p>
+        <p class="footer-legal">
+          <a href="policies.html#privacy">Privacy Policy</a> · <a href="policies.html#terms">Terms of Use</a> · <a href="policies.html#accessibility">Accessibility</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main.js"></script>
+</body>
+
+</html>

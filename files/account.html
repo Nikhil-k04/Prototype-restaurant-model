@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Reservations &amp; Account | Ember &amp; Oak</title>
+  <meta name="description"
+    content="Sign in or create an optional Ember & Oak account to view and manage your private table reservations." />
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='17' fill='%232A1408'/><path d='M10 27V16a8 8 0 0 1 16 0v11M7 27h22M18 24V13m0 11c-2.8-1.5-4.2-4-3.5-6.8 1.5.6 2.6 1.5 3.5 2.8m0 4c2.8-1.5 4.2-4 3.5-6.8-1.5.6-2.6 1.5-3.5 2.8' fill='none' stroke='%23F5EDE4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet" />
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("eo-theme") || "light");</script>
+  <link rel="stylesheet" href="custom.css" />
+</head>
+
+<body>
+  <!-- Navbar (hamburger on left on mobile) -->
+  <nav class="navbar navbar-expand-lg fixed-top scrolled" id="mainNav">
+    <div class="container">
+      <button class="navbar-toggler me-2 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+        aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <a class="navbar-brand" href="index.html#hero">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M9 28V16.5a9 9 0 0 1 18 0V28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <line x1="6" y1="28" x2="30" y2="28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <path d="M18 24.5V12.5m0 12c-3-1.4-4.6-4-3.8-6.8 1.6.6 2.8 1.5 3.8 2.8m0 4c3-1.4 4.6-4 3.8-6.8-1.6.6-2.8 1.5-3.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-name">Ember <em>&amp;</em> Oak</span>
+          <span class="brand-sub">Est. 2012 · Kitchen</span>
+        </span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-last">
+        <a href="account.html" class="btn btn-sm btn-account-nav active" id="navAccountBtn" aria-label="Account" title="Account &amp; My Reservations">
+          <i class="bi bi-person-fill" aria-hidden="true"></i>
+        </a>
+        <button class="btn btn-sm theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="bi bi-moon-fill" id="themeIcon"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Whole Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="concierge.html">Can't Decide?</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Reserve</a></li>
+        </ul>
+        <a href="index.html#contact" class="btn btn-reserve d-inline-flex mt-2 mt-lg-0">Reserve a Table</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Subpage Header -->
+  <header class="subpage-hero">
+    <div class="container text-center position-relative">
+      <div class="section-label">Private Table Access</div>
+      <h1 class="section-title mb-2">Your <em>Reservations</em></h1>
+      <p class="section-subtitle mx-auto mb-0">
+        Sign in to check or cancel tables booked under your account. Other guests' bookings are never shared publicly.
+      </p>
+    </div>
+  </header>
+
+  <main class="section-padding concierge-main">
+    <div class="container">
+      <div class="account-shell mx-auto">
+
+        <!-- Sign In / Register Card (shown when signed out) -->
+        <section id="authSection" class="booking-form">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div class="btn-group" role="tablist" aria-label="Account mode">
+              <button type="button" class="filter-pill active" id="tabLoginBtn">Sign In</button>
+              <button type="button" class="filter-pill ms-2" id="tabRegisterBtn">Create Account</button>
+            </div>
+            <a href="index.html#contact" class="small text-decoration-none">Book as guest instead &rarr;</a>
+          </div>
+
+          <p class="small text-muted mb-3" id="authHelperCopy">
+            Accounts are optional. Sign in below to see only the tables saved to your name.
+          </p>
+
+          <form id="authForm" novalidate>
+            <div class="row g-3">
+              <div class="col-sm-6 register-only d-none">
+                <label for="authFullName" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="authFullName" placeholder="Aria Chen" maxlength="100" />
+              </div>
+              <div class="col-sm-6 register-only d-none">
+                <label for="authPhone" class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" id="authPhone" placeholder="(212) 555-0142" maxlength="20" />
+              </div>
+              <div class="col-12">
+                <label for="authEmail" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="authEmail" placeholder="you@example.com" required />
+              </div>
+              <div class="col-12">
+                <label for="authPassword" class="form-label">Password</label>
+                <input type="password" class="form-control" id="authPassword" placeholder="Minimum 6 characters"
+                  minlength="6" required />
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary-fire w-100" id="authSubmitBtn">Sign In</button>
+              </div>
+            </div>
+            <div id="authError" class="alert alert-danger mt-3 d-none" role="alert"></div>
+          </form>
+        </section>
+
+        <!-- Private Reservations Dashboard (shown when signed in) -->
+        <section id="dashboardSection" class="booking-form d-none">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-4 border-bottom">
+            <div>
+              <div class="section-label mb-1">Signed In Privately</div>
+              <h2 class="h4 mb-0" id="dashWelcomeName">Guest</h2>
+              <p class="small text-muted mb-0" id="dashUserMeta"></p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="index.html#contact" class="btn btn-sm btn-primary-fire">Book a New Table</a>
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="refreshMyBookingsBtn">
+                <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Refresh
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-danger" id="signOutBtn">Sign Out</button>
+            </div>
+          </div>
+
+          <div id="myBookingsList" class="d-flex flex-column gap-3"></div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="eoToast" class="eo-toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom mt-0">
+        <p>© <span id="footerYear"></span> Ember &amp; Oak Restaurant. Private guest portal.</p>
+        <p class="footer-legal">
+          <a href="index.html">Home</a> · <a href="policies.html#privacy">Privacy</a> · <a href="policies.html#terms">Terms</a> · <a href="policies.html#cancellation">Cancellation Policy</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="account.js"></script>
+</body>
+
+</html>

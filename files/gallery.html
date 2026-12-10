@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitchen &amp; Dining Gallery | Ember &amp; Oak</title>
+  <meta name="description"
+    content="Explore photographs from inside Ember & Oak — our open white-oak hearth, dining room ambiance, craft cocktails, and signature wood-fired dishes." />
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='17' fill='%232A1408'/><path d='M10 27V16a8 8 0 0 1 16 0v11M7 27h22M18 24V13m0 11c-2.8-1.5-4.2-4-3.5-6.8 1.5.6 2.6 1.5 3.5 2.8m0 4c2.8-1.5 4.2-4 3.5-6.8-1.5.6-2.6 1.5-3.5 2.8' fill='none' stroke='%23F5EDE4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet" />
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("eo-theme") || "light");</script>
+  <link rel="stylesheet" href="custom.css" />
+</head>
+
+<body>
+  <!-- Navbar (hamburger on left on mobile) -->
+  <nav class="navbar navbar-expand-lg fixed-top scrolled" id="mainNav" data-always-scrolled="true">
+    <div class="container">
+      <button class="navbar-toggler me-2 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+        aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <a class="navbar-brand" href="index.html#hero">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M9 28V16.5a9 9 0 0 1 18 0V28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <line x1="6" y1="28" x2="30" y2="28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <path d="M18 24.5V12.5m0 12c-3-1.4-4.6-4-3.8-6.8 1.6.6 2.8 1.5 3.8 2.8m0 4c3-1.4 4.6-4 3.8-6.8-1.6.6-2.8 1.5-3.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-name">Ember <em>&amp;</em> Oak</span>
+          <span class="brand-sub">Est. 2012 · Kitchen</span>
+        </span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-last">
+        <a href="account.html" class="btn btn-sm btn-account-nav" id="navAccountBtn" aria-label="Account" title="Account &amp; My Reservations">
+          <i class="bi bi-person-fill" aria-hidden="true"></i>
+        </a>
+        <button class="btn btn-sm theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="bi bi-moon-fill" id="themeIcon"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Whole Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="concierge.html">Can't Decide?</a></li>
+          <li class="nav-item"><a class="nav-link active" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Reserve</a></li>
+        </ul>
+        <a href="index.html#contact" class="btn btn-reserve d-inline-flex mt-2 mt-lg-0">Reserve a Table</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Subpage Hero -->
+  <header class="subpage-hero">
+    <div class="container text-center position-relative">
+      <div class="section-label">Our World</div>
+      <h1 class="section-title mb-3">A Glimpse into the <em>Kitchen</em></h1>
+      <p class="section-subtitle mx-auto mb-0">
+        From white-oak coals at dawn to candlelit tables and plated dishes—click any frame to view up close.
+      </p>
+    </div>
+  </header>
+
+  <!-- Interactive Gallery Section -->
+  <section class="section-padding gallery-section">
+    <div class="container">
+      <div class="menu-filter-pills justify-content-md-center mb-4" id="galleryFilters" role="tablist" aria-label="Filter gallery photos">
+        <button type="button" class="filter-pill active" data-gallery-filter="all">All Scenes</button>
+        <button type="button" class="filter-pill" data-gallery-filter="kitchen">Kitchen &amp; Fire</button>
+        <button type="button" class="filter-pill" data-gallery-filter="dining">Dining &amp; Bar</button>
+        <button type="button" class="filter-pill" data-gallery-filter="dishes">Signature Plates</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item gallery-item--large" data-gallery-cat="kitchen" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/hero-bg.jpg"
+          data-caption="The heart of our kitchen — an open white-oak hearth burning bright" role="button" tabindex="0"
+          aria-label="View photo: Wood-fired kitchen hearth">
+          <img src="images/hero-bg.jpg" alt="Wood-fired kitchen hearth" class="gallery-img" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="kitchen" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/chef-plating.jpg"
+          data-caption="Chef Aria hand-finishing seared ribeye with copper tweezers" role="button" tabindex="0"
+          aria-label="View photo: Chef plating steak">
+          <img src="images/chef-plating.jpg" alt="Chef plating seared steak" class="gallery-img" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dining" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/gallery-dining.jpg"
+          data-caption="Our warm, rustic dining room with Edison lighting and candlelight" role="button" tabindex="0"
+          aria-label="View photo: Dining room">
+          <img src="images/gallery-dining.jpg" alt="Ember and Oak dining room" class="gallery-img" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="kitchen" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/main-oven.jpg"
+          data-caption="Our traditional brick wood-fired oven blazing with white oak" role="button" tabindex="0"
+          aria-label="View photo: Brick wood-fired oven">
+          <img src="images/main-oven.jpg" alt="Brick wood-fired oven" class="gallery-img" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item gallery-item--tall" data-gallery-cat="dishes" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-cauliflower.jpg"
+          data-caption="Ember-charred cauliflower finished with harissa tahini and pomegranate" role="button" tabindex="0"
+          aria-label="View photo: Ember-charred cauliflower">
+          <img src="images/dish-cauliflower.jpg" alt="Ember-charred cauliflower dish" class="gallery-img" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dining" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/gallery-cocktails.jpg"
+          data-caption="Craft cocktails made with house-smoked spirits and charred citrus" role="button" tabindex="0"
+          aria-label="View photo: Smoked craft cocktails">
+          <img src="images/gallery-cocktails.jpg" alt="Smoked craft cocktails" class="gallery-img" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dishes" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-wagyu.jpg"
+          data-caption="32-day dry-aged Wagyu ribeye seared directly over glowing white-oak coals" role="button" tabindex="0"
+          aria-label="View photo: Wood-fired Wagyu ribeye">
+          <img src="images/dish-wagyu.jpg" alt="Wood-fired Wagyu ribeye" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dishes" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-shakshuka.jpg"
+          data-caption="Morning baked hearth eggs with blistered tomatoes and wood-oven pita" role="button" tabindex="0"
+          aria-label="View photo: Morning baked shakshuka">
+          <img src="images/dish-shakshuka.jpg" alt="Wood-fired shakshuka skillet" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="kitchen" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-sourdough.jpg"
+          data-caption="7:30 AM country sourdough loaves pulled blistered from the brick oven" role="button" tabindex="0"
+          aria-label="View photo: Artisan blistered sourdough">
+          <img src="images/dish-sourdough.jpg" alt="Country sourdough loaf" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dishes" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-duck.jpg"
+          data-caption="Oak-smoked Hudson Valley duck breast with cherry ember reduction" role="button" tabindex="0"
+          aria-label="View photo: Smoked duck breast">
+          <img src="images/dish-duck.jpg" alt="Smoked duck breast plate" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dishes" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-tart.jpg"
+          data-caption="Scorched dark chocolate ganache tart with smoked sea salt" role="button" tabindex="0"
+          aria-label="View photo: Scorched chocolate tart">
+          <img src="images/dish-tart.jpg" alt="Scorched chocolate tart dessert" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dining" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-espresso-tonic.jpg"
+          data-caption="Charred orange espresso tonic poured fresh at our morning & evening bar" role="button" tabindex="0"
+          aria-label="View photo: Charred orange espresso tonic">
+          <img src="images/dish-espresso-tonic.jpg" alt="Espresso tonic craft drink" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dishes" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-frenchtoast.jpg"
+          data-caption="Oak-toasted brioche French toast finished with roasted orchard figs" role="button" tabindex="0"
+          aria-label="View photo: Brioche French toast">
+          <img src="images/dish-frenchtoast.jpg" alt="Oak-toasted brioche French toast" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dishes" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-avocado-toast.jpg"
+          data-caption="Charred country sourdough tartine stacked with smashed avocado &amp; seeds" role="button" tabindex="0"
+          aria-label="View photo: Avocado sourdough tartine">
+          <img src="images/dish-avocado-toast.jpg" alt="Charred sourdough avocado tartine" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dishes" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-brisket-melt.jpg"
+          data-caption="12-hour oak-smoked brisket melt pressed with Gruyère on sourdough" role="button" tabindex="0"
+          aria-label="View photo: Oak-smoked brisket melt">
+          <img src="images/dish-brisket-melt.jpg" alt="Oak-smoked brisket melt sandwich" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="kitchen" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-flatbread.jpg"
+          data-caption="Blistered wood-oven wild mushroom flatbread pulled crisp from the stone deck" role="button" tabindex="0"
+          aria-label="View photo: Wild mushroom flatbread">
+          <img src="images/dish-flatbread.jpg" alt="Wood-oven wild mushroom flatbread" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dishes" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-salmon.jpg"
+          data-caption="Cedar-planked wild king salmon glazed beside Meyer lemon coals" role="button" tabindex="0"
+          aria-label="View photo: Cedar-planked ember salmon">
+          <img src="images/dish-salmon.jpg" alt="Cedar-planked wild salmon" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dishes" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-marrow.jpg"
+          data-caption="Fire-roasted split beef marrow served hot with pickled shallots" role="button" tabindex="0"
+          aria-label="View photo: Fire-roasted bone marrow">
+          <img src="images/dish-marrow.jpg" alt="Fire-roasted bone marrow dish" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dishes" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-oysters.jpg"
+          data-caption="Flame-kissed Pacific oysters on the half shell with shallot mignonette" role="button" tabindex="0"
+          aria-label="View photo: Flame-kissed oysters">
+          <img src="images/dish-oysters.jpg" alt="Flame-kissed Pacific oysters" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dishes" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-beets.jpg"
+          data-caption="Ash-roasted heirloom rainbow beets with candied walnuts &amp; micro herbs" role="button" tabindex="0"
+          aria-label="View photo: Ash-roasted beet salad">
+          <img src="images/dish-beets.jpg" alt="Ash-roasted rainbow beet salad" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dishes" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-shortrib.jpg"
+          data-caption="Slow-braised beef short rib resting over warm heirloom polenta" role="button" tabindex="0"
+          aria-label="View photo: Slow-braised short rib">
+          <img src="images/dish-shortrib.jpg" alt="Slow-braised beef short rib" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dining" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-cheesecake.jpg"
+          data-caption="Wood-fired Basque cheesecake bronzed dark beside afternoon coals" role="button" tabindex="0"
+          aria-label="View photo: Wood-fired Basque cheesecake">
+          <img src="images/dish-cheesecake.jpg" alt="Wood-fired Basque cheesecake" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dining" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-cobbler.jpg"
+          data-caption="Cast-iron roasted orchard peach cobbler crowned with vanilla gelato" role="button" tabindex="0"
+          aria-label="View photo: Cast-iron peach cobbler">
+          <img src="images/dish-cobbler.jpg" alt="Cast-iron peach cobbler" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="gallery-item" data-gallery-cat="dining" data-bs-toggle="modal" data-bs-target="#galleryModal"
+          data-src="images/dish-creme-brulee.jpg"
+          data-caption="Torched espresso &amp; cardamom crème brûlée cracked fresh to order" role="button" tabindex="0"
+          aria-label="View photo: Espresso cardamom creme brulee">
+          <img src="images/dish-creme-brulee.jpg" alt="Torched espresso creme brulee" class="gallery-img" loading="lazy" decoding="async" />
+          <div class="gallery-overlay"><i class="bi bi-zoom-in" aria-hidden="true"></i></div>
+        </div>
+      </div>
+
+      <div class="text-center mt-5 d-flex flex-wrap justify-content-center gap-3">
+        <a href="about.html" class="btn btn-outline-fire">Read Our Story</a>
+        <a href="menu.html" class="btn btn-outline-fire">Open Whole Menu</a>
+        <a href="index.html#contact" class="btn btn-primary-fire">Reserve a Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Modal (Lightbox) -->
+  <div class="modal fade" id="galleryModal" tabindex="-1" aria-label="Gallery lightbox" aria-modal="true" role="dialog">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content gallery-modal-content">
+        <div class="modal-header border-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close gallery"></button>
+        </div>
+        <div class="modal-body text-center p-0">
+          <div id="modalImageDisplay" class="modal-image-display" aria-live="polite">
+            <img id="modalPhoto" class="modal-photo" src="" alt="" />
+          </div>
+          <p class="modal-caption" id="modalCaption"></p>
+        </div>
+        <div class="modal-footer border-0 justify-content-between">
+          <button class="btn btn-sm btn-outline-secondary" id="prevImg" aria-label="Previous image">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i> Previous
+          </button>
+          <span class="gallery-counter" id="galleryCounter" aria-live="polite"></span>
+          <button class="btn btn-sm btn-outline-secondary" id="nextImg" aria-label="Next image">
+            Next <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="eoToast" class="eo-toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="row g-4 footer-main">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M9 28V16.5a9 9 0 0 1 18 0V28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              <line x1="6" y1="28" x2="30" y2="28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              <path d="M18 24.5V12.5m0 12c-3-1.4-4.6-4-3.8-6.8 1.6.6 2.8 1.5 3.8 2.8m0 4c3-1.4 4.6-4 3.8-6.8-1.6.6-2.8 1.5-3.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="brand-wordmark">
+              <span class="brand-name">Ember <em>&amp;</em> Oak</span>
+              <span class="brand-sub">Est. 2012 · Kitchen</span>
+            </span>
+          </div>
+          <p class="footer-tagline">Wood-Fired Kitchen &amp; Bar. Cooking with fire since 2012.</p>
+          <div class="social-links" role="navigation" aria-label="Social media links">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Follow us on Instagram">
+              <i class="bi bi-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Follow us on Facebook">
+              <i class="bi bi-facebook" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <h4 class="footer-heading">Opening Hours</h4>
+          <dl class="hours-list">
+            <div class="hours-row"><dt>Breakfast (Tue–Sun)</dt><dd>8:00 AM – 11:30 AM</dd></div>
+            <div class="hours-row"><dt>Lunch (Tue–Sun)</dt><dd>12:00 PM – 3:30 PM</dd></div>
+            <div class="hours-row"><dt>Dinner (Tue–Sun)</dt><dd>5:00 PM – 11:00 PM</dd></div>
+            <div class="hours-row closed"><dt>Monday</dt><dd>Closed</dd></div>
+          </dl>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <h4 class="footer-heading">Quick Links</h4>
+          <nav aria-label="Footer navigation">
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">Our Story</a></li>
+              <li><a href="menu.html">Whole Menu</a></li>
+              <li><a href="concierge.html">Can't Decide? Concierge</a></li>
+              <li><a href="index.html#contact">Reservations</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="footerYear"></span> Ember &amp; Oak Restaurant. All rights reserved.</p>
+        <p class="footer-legal">
+          <a href="policies.html#privacy">Privacy Policy</a> · <a href="policies.html#terms">Terms of Use</a> · <a href="policies.html#accessibility">Accessibility</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main.js"></script>
+</body>
+
+</html>

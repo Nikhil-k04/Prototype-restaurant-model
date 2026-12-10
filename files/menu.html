@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whole Menu | Ember &amp; Oak</title>
+  <meta name="description"
+    content="Explore the full Ember & Oak wood-fired menu across Breakfast, Lunch, Dinner, Artisan Breads, Desserts, and Craft Drinks." />
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='17' fill='%232A1408'/><path d='M10 27V16a8 8 0 0 1 16 0v11M7 27h22M18 24V13m0 11c-2.8-1.5-4.2-4-3.5-6.8 1.5.6 2.6 1.5 3.5 2.8m0 4c2.8-1.5 4.2-4 3.5-6.8-1.5.6-2.6 1.5-3.5 2.8' fill='none' stroke='%23F5EDE4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet" />
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("eo-theme") || "light");</script>
+  <link rel="stylesheet" href="custom.css" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top scrolled" id="mainNav">
+    <div class="container">
+      <button class="navbar-toggler me-2 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+        aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <a class="navbar-brand" href="index.html#hero">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M9 28V16.5a9 9 0 0 1 18 0V28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <line x1="6" y1="28" x2="30" y2="28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <path d="M18 24.5V12.5m0 12c-3-1.4-4.6-4-3.8-6.8 1.6.6 2.8 1.5 3.8 2.8m0 4c3-1.4 4.6-4 3.8-6.8-1.6.6-2.8 1.5-3.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-name">Ember <em>&amp;</em> Oak</span>
+          <span class="brand-sub">Est. 2012 · Kitchen</span>
+        </span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-last">
+        <a href="account.html" class="btn btn-sm btn-account-nav" id="navAccountBtn" aria-label="Account" title="Account &amp; My Reservations">
+          <i class="bi bi-person-fill" aria-hidden="true"></i>
+        </a>
+        <button class="btn btn-sm theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="bi bi-moon-fill" id="themeIcon"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="menu.html">Whole Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="concierge.html">Can't Decide?</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Reserve</a></li>
+        </ul>
+        <a href="index.html#contact" class="btn btn-reserve d-inline-flex mt-2 mt-lg-0">Reserve a Table</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Subpage Hero -->
+  <header class="subpage-hero">
+    <div class="container text-center position-relative">
+      <div class="section-label">Tuesday – Sunday · 8 AM to 11 PM</div>
+      <h1 class="section-title mb-3">Our <em>Whole Menu</em></h1>
+      <p class="section-subtitle mx-auto mb-4">
+        Morning sourdough and baked eggs, midday brisket melts, wood-fired evening plates, warm tarts &amp; bar pours.
+        Tap <strong>+ Note</strong> on anything you want waiting in your reservation request.
+      </p>
+      <a href="concierge.html" class="btn btn-outline-fire">Can't Decide? Let Us Help Pick</a>
+    </div>
+  </header>
+
+  <!-- Full Menu Controls & Sections -->
+  <main class="section-padding menu-section">
+    <div class="container">
+
+      <!-- Sticky/Elevated Filter Toolbar -->
+      <div class="full-menu-toolbar mb-5">
+        <div class="menu-controls mb-3">
+          <div class="menu-filter-pills" id="fullMealFilters" role="tablist" aria-label="Filter menu by service period">
+            <button type="button" class="filter-pill active" data-meal="all">All Day (<span id="countAll">42</span>)</button>
+            <button type="button" class="filter-pill" data-meal="breakfast">Breakfast</button>
+            <button type="button" class="filter-pill" data-meal="lunch">Lunch &amp; Bistro</button>
+            <button type="button" class="filter-pill" data-meal="dinner">Dinner</button>
+            <button type="button" class="filter-pill" data-meal="dessert">Desserts</button>
+            <button type="button" class="filter-pill" data-meal="drink">Drinks &amp; Bar</button>
+          </div>
+          <div class="menu-search-wrap">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" id="fullMenuSearch" class="form-control menu-search-input"
+              placeholder="Search dish, pairing, ingredient..." aria-label="Search full menu" />
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div class="d-flex flex-wrap align-items-center gap-2" id="dietaryFilters" aria-label="Dietary filter">
+            <span class="small text-muted fw-bold text-uppercase me-1">Dietary:</span>
+            <button type="button" class="btn-tag-dish selected" data-diet="all">All</button>
+            <button type="button" class="btn-tag-dish" data-diet="vegan">Vegan</button>
+            <button type="button" class="btn-tag-dish" data-diet="vegetarian">Vegetarian</button>
+            <button type="button" class="btn-tag-dish" data-diet="gluten-free">Gluten-Free</button>
+            <button type="button" class="btn-tag-dish" data-diet="pescatarian">Seafood</button>
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+            <span class="small text-muted" id="taggedSummaryBadge">0 dishes tagged for table</span>
+            <a href="index.html#contact" class="btn btn-sm btn-primary-fire" id="goReserveWithNotesBtn">
+              Reserve with Notes <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rendered Chapters Container -->
+      <div id="fullMenuSections"></div>
+      <p id="fullMenuEmpty" class="text-center text-muted mt-4 d-none">
+        No dishes matched that combination. Try switching dietary or meal filters.
+      </p>
+
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="eoToast" class="eo-toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom mt-0">
+        <p>© <span id="footerYear"></span> Ember &amp; Oak Restaurant. Breakfast · Lunch · Dinner · Desserts.</p>
+        <p class="footer-legal">
+          <a href="index.html">Home</a> · <a href="policies.html#privacy">Privacy</a> · <a href="policies.html#terms">Terms</a> · <a href="policies.html#accessibility">Accessibility</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="menu-data.js"></script>
+  <script src="menu-page.js"></script>
+</body>
+
+</html>

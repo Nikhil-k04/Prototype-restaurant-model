@@ -1,0 +1,16 @@
+# Node / frontend tooling
+node_modules/
+npm-debug.log*
+
+# Java / Maven build & local H2 database
+backend/target/
+backend/data/
+*.mv.db
+*.trace.db
+
+# IDE & OS files
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

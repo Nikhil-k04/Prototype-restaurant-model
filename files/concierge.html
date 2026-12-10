@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taste &amp; Mood Concierge | Ember &amp; Oak</title>
+  <meta name="description"
+    content="Can't decide what to eat? Tell Ember & Oak your current mood, feeling, and occasion to get a personalized wood-fired tasting recommendation." />
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='17' fill='%232A1408'/><path d='M10 27V16a8 8 0 0 1 16 0v11M7 27h22M18 24V13m0 11c-2.8-1.5-4.2-4-3.5-6.8 1.5.6 2.6 1.5 3.5 2.8m0 4c2.8-1.5 4.2-4 3.5-6.8-1.5.6-2.6 1.5-3.5 2.8' fill='none' stroke='%23F5EDE4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet" />
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("eo-theme") || "light");</script>
+  <link rel="stylesheet" href="custom.css" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top scrolled" id="mainNav">
+    <div class="container">
+      <button class="navbar-toggler me-2 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+        aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <a class="navbar-brand" href="index.html#hero">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M9 28V16.5a9 9 0 0 1 18 0V28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <line x1="6" y1="28" x2="30" y2="28" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <path d="M18 24.5V12.5m0 12c-3-1.4-4.6-4-3.8-6.8 1.6.6 2.8 1.5 3.8 2.8m0 4c3-1.4 4.6-4 3.8-6.8-1.6.6-2.8 1.5-3.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-name">Ember <em>&amp;</em> Oak</span>
+          <span class="brand-sub">Est. 2012 · Kitchen</span>
+        </span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-last">
+        <a href="account.html" class="btn btn-sm btn-account-nav" id="navAccountBtn" aria-label="Account" title="Account &amp; My Reservations">
+          <i class="bi bi-person-fill" aria-hidden="true"></i>
+        </a>
+        <button class="btn btn-sm theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="bi bi-moon-fill" id="themeIcon"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Whole Menu</a></li>
+          <li class="nav-item"><a class="nav-link active" href="concierge.html">Can't Decide?</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Reserve</a></li>
+        </ul>
+        <a href="index.html#contact" class="btn btn-reserve d-inline-flex mt-2 mt-lg-0">Reserve a Table</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Subpage Hero -->
+  <header class="subpage-hero subpage-hero--concierge">
+    <div class="container text-center position-relative">
+      <div class="section-label">From Chef Aria &amp; Our Floor Team</div>
+      <h1 class="section-title mb-3">Can't Decide? <em>Pull Up a Chair.</em></h1>
+      <p class="section-subtitle mx-auto mb-0">
+        Treat this like chatting with your server before ordering—five quick questions on how you're feeling today and
+        what's bringing you in, and we'll recommend three plates that fit naturally together.
+      </p>
+    </div>
+  </header>
+
+  <!-- Concierge Interactive Experience -->
+  <main class="section-padding concierge-main">
+    <div class="container">
+      <div class="concierge-shell mx-auto">
+
+        <!-- Progress & Stepper -->
+        <div id="conciergeProgressWrap" class="concierge-progress-wrap mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="concierge-step-label" id="stepCounterText">Question 1 of 5</span>
+            <button type="button" class="btn btn-sm btn-link text-decoration-none p-0 concierge-reset-link"
+              id="quickResetBtn">
+              <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Start Over
+            </button>
+          </div>
+          <div class="progress concierge-progress" role="progressbar" aria-label="Concierge progress" aria-valuemin="0"
+            aria-valuemax="100" aria-valuenow="20" id="conciergeProgressBarWrap">
+            <div class="progress-bar concierge-progress-bar" id="conciergeProgressBar" style="width: 20%"></div>
+          </div>
+          <div id="selectionSummaryChips" class="concierge-summary-chips mt-3" aria-live="polite"></div>
+        </div>
+
+        <!-- Question Card Stage -->
+        <section id="conciergeWizard" class="concierge-card" aria-live="polite">
+          <div id="stepContainer"></div>
+
+          <div class="concierge-nav-bar mt-4 pt-3">
+            <button type="button" class="btn btn-outline-secondary" id="prevStepBtn" disabled>
+              <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back
+            </button>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-fire d-none" id="skipStepBtn">Any / Surprise Me</button>
+              <button type="button" class="btn btn-primary-fire" id="nextStepBtn">
+                Next <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Curated Results Stage -->
+        <section id="conciergeResults" class="d-none" aria-live="polite">
+          <div class="concierge-result-banner mb-4">
+            <div class="section-label mb-1">Your Personalized Tasting Ritual</div>
+            <h2 class="section-title mb-2" id="resultPersonaTitle">The Warm Hearth Evening</h2>
+            <p class="mb-3" id="resultPersonaReason"></p>
+            <div id="resultMoodBadges" class="d-flex flex-wrap justify-content-center gap-2"></div>
+          </div>
+
+          <!-- 3-Course Recommended Trio -->
+          <div class="row g-4 mb-4" id="recommendedTrioGrid"></div>
+
+          <!-- Also Tempting Alternatives -->
+          <div class="concierge-alts-box mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h3 class="h5 mb-1">Want One More Option?</h3>
+                <p class="small text-muted mb-0">Swap or add these extra matches that fit your current vibe.</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-fire" id="shuffleAltsBtn">
+                <i class="bi bi-shuffle me-1" aria-hidden="true"></i>Shuffle Alternates
+              </button>
+            </div>
+            <div class="row g-3" id="alternatePicksGrid"></div>
+          </div>
+
+          <!-- Action Bar -->
+          <div class="concierge-action-bar">
+            <button type="button" class="btn btn-primary-fire btn-lg" id="bookWithPicksBtn">
+              <i class="bi bi-calendar2-check me-2" aria-hidden="true"></i>Reserve a Table with This Menu
+            </button>
+            <button type="button" class="btn btn-outline-fire" id="retakeQuizBtn">
+              <i class="bi bi-sliders me-1" aria-hidden="true"></i>Change Mood / Retake
+            </button>
+            <a href="menu.html" class="btn btn-outline-secondary">
+              <i class="bi bi-book me-1" aria-hidden="true"></i>Browse Whole Menu
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="eoToast" class="eo-toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom mt-0">
+        <p>© <span id="footerYear"></span> Ember &amp; Oak Restaurant. Craft wood-fired dining.</p>
+        <p class="footer-legal">
+          <a href="index.html">Home</a> · <a href="policies.html#privacy">Privacy</a> · <a href="policies.html#terms">Terms</a> · <a href="policies.html#accessibility">Accessibility</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="menu-data.js"></script>
+  <script src="concierge.js"></script>
+</body>
+
+</html>

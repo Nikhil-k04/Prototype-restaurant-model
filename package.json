@@ -1,0 +1,14 @@
+{
+  "name": "ember-and-oak-restaurant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ember & Oak Restaurant website and Spring Boot reservation backend",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "frontend": "node scripts/start.mjs --frontend-only",
+    "backend": "node scripts/start.mjs --backend-only"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
