@@ -6,7 +6,9 @@
   "scripts": {
     "start": "node scripts/start.mjs",
     "frontend": "node scripts/start.mjs --frontend-only",
-    "backend": "node scripts/start.mjs --backend-only"
+    "backend": "node scripts/start.mjs --backend-only",
+    "build": "node scripts/build.mjs",
+    "build:frontend": "node scripts/build.mjs --frontend-only"
   },
   "engines": {
     "node": ">=18.0.0"

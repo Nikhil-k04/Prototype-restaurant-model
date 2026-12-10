@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  const API_BASE_URL = "http://localhost:8080/api";
+  const API_BASE_URL = (window.EMBER_CONFIG && window.EMBER_CONFIG.apiBaseUrl) || "http://localhost:8080/api";
   const THEME_KEY = "eo-theme";
   const AUTH_TOKEN_KEY = "eo-auth-token";
   const AUTH_USER_KEY = "eo-auth-user";

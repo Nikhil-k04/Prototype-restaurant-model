@@ -1,6 +1,7 @@
-# Node / frontend tooling
+# Node / frontend build artifacts
 node_modules/
 npm-debug.log*
+dist/
 
 # Java / Maven build & local H2 database
 backend/target/

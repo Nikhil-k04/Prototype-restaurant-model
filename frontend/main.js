@@ -453,7 +453,7 @@ function getStoredAuthSession() {
 })();
 
 (function initForm() {
-  const API_BASE_URL = "http://localhost:8080/api";
+  const API_BASE_URL = (window.EMBER_CONFIG && window.EMBER_CONFIG.apiBaseUrl) || "http://localhost:8080/api";
   const form = document.getElementById("bookingForm");
   if (!form) return;
 

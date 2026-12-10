@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, "..");
-const FRONTEND_DIR = path.join(ROOT_DIR, "files");
+const FRONTEND_DIR = path.join(ROOT_DIR, "frontend");
 const BACKEND_DIR = path.join(ROOT_DIR, "backend");
 
 const args = new Set(process.argv.slice(2));
