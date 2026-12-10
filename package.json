@@ -8,7 +8,8 @@
     "frontend": "node scripts/start.mjs --frontend-only",
     "backend": "node scripts/start.mjs --backend-only",
     "build": "node scripts/build.mjs",
-    "build:frontend": "node scripts/build.mjs --frontend-only"
+    "build:frontend": "node scripts/build.mjs --frontend-only",
+    "deploy:s3": "node scripts/deploy-s3.mjs"
   },
   "engines": {
     "node": ">=18.0.0"
